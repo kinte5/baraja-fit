@@ -431,3 +431,186 @@ body {
   .action-button { min-height: 50px; margin-top: 3px; }
   .workout-screen .safety-note { margin-top: 6px; }
 }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.screen {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+.app-footer {
+  flex: none;
+}
+
+@media (max-height: 900px) and (min-height: 741px) {
+  .app-shell {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .topbar { margin-bottom: 16px; }
+  .app-footer { margin-top: 12px; }
+  .deck-preview { height: min(170px, 20vh); margin: 10px 0; }
+  .preview-card { width: 108px; height: 150px; }
+  .progress-panel { margin-top: 12px; }
+  .music-toggle { min-height: 49px; margin-top: 8px; }
+  .card-area { margin-top: 9px; }
+
+  .playing-card {
+    width: auto;
+    height: clamp(210px, calc(100svh - 540px), 275px);
+    min-height: 0;
+    max-height: 275px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .card-center-suit { font-size: 104px; }
+  .challenge-result { min-height: 68px; }
+  .action-button { min-height: 52px; margin-top: 5px; }
+}
+
+@media (max-height: 740px) {
+  .app-shell {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    min-height: 31px;
+    margin-bottom: 8px;
+  }
+
+  .app-footer {
+    display: none;
+  }
+
+  .home-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .hero-copy .eyebrow {
+    margin-bottom: 6px;
+    font-size: 8px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(35px, 10vw, 46px);
+  }
+
+  .hero-copy .intro {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .deck-preview {
+    flex: none;
+    height: clamp(82px, 16vh, 112px);
+    margin: 4px 0;
+  }
+
+  .preview-card {
+    width: 74px;
+    height: clamp(76px, 14vh, 100px);
+  }
+
+  .preview-rank { font-size: 14px; }
+  .preview-suit { font-size: 42px; }
+  .preview-caption { bottom: 6px; font-size: 6px; }
+  .spark-one { top: 5px; right: 24%; }
+  .spark-two { bottom: 3px; left: 18%; }
+
+  .howto {
+    padding-top: 8px;
+  }
+
+  .section-heading {
+    margin-bottom: 7px;
+  }
+
+  .section-heading h2 {
+    font-size: 13px;
+  }
+
+  .suit-grid { gap: 5px; }
+
+  .suit-item {
+    min-height: 39px;
+    gap: 5px;
+    padding: 4px 7px;
+  }
+
+  .suit-icon {
+    width: 22px;
+    font-size: 22px;
+  }
+
+  .suit-item strong { font-size: 10px; }
+  .suit-item small { margin-top: 1px; font-size: 9px; }
+  .rule-note { margin-top: 6px; font-size: 9px; line-height: 1.35; }
+  .home-screen .start-button { min-height: 45px; margin-top: 8px; }
+  .history-link { padding: 8px 2px 2px; }
+  .home-screen .safety-note { margin-top: 4px; font-size: 9px; }
+
+  .workout-screen {
+    overflow: hidden;
+  }
+
+  .workout-heading h1 { font-size: 20px; }
+  .back-button, .restart-icon { width: 34px; height: 34px; }
+
+  .progress-panel {
+    margin-top: 8px;
+    padding: 8px 10px;
+  }
+
+  .progress-track { margin: 8px 0 6px; }
+  .music-toggle { min-height: 43px; margin-top: 6px; padding: 6px 9px; }
+  .music-icon { font-size: 19px; }
+  .music-copy strong { font-size: 11px; }
+  .music-copy small { font-size: 8px; }
+  .card-area { margin-top: 6px; }
+  .card-instruction { margin-bottom: 5px; font-size: 10px; }
+
+  .playing-card {
+    width: auto;
+    height: clamp(155px, calc(100svh - 450px), 235px);
+    min-height: 0;
+    max-height: 235px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .card-center-suit { font-size: 88px; }
+  .challenge-result { min-height: 58px; padding-top: 4px; }
+  .challenge-result h2 { margin: 3px 0 1px; font-size: 17px; }
+  .challenge-result p { font-size: 10px; }
+  .action-button { min-height: 48px; margin-top: 3px; }
+  .workout-screen .safety-note { margin-top: 5px; font-size: 9px; }
+}

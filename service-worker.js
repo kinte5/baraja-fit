@@ -1,4 +1,4 @@
-const CACHE_NAME = "baraja-fit-v3";
+const CACHE_NAME = "baraja-fit-v4";
 const APP_FILES = [
   "./",
   "./index.html",
