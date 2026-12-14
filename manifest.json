@@ -1,0 +1,19 @@
+{
+  "name": "Baraja Fit — Entrena carta a carta",
+  "short_name": "Baraja Fit",
+  "description": "Entrena con una baraja: una carta y un ejercicio a la vez.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0e0b",
+  "theme_color": "#0c0e0b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0e0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Baraja Fit">
+    <meta name="description" content="Entrena con una baraja: una carta y un ejercicio a la vez.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <title>Baraja Fit — Entrena carta a carta</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Baraja Fit, inicio">
+          <span class="brand-mark" aria-hidden="true">B<span>F</span></span>
+          <span class="brand-name">baraja<span>fit</span></span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> MODO RESISTENCIA</span>
+      </header>
+
+      <main>
+        <section class="screen home-screen" id="home-screen" aria-labelledby="home-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>01</span> EL ENTRENAMIENTO QUE SE BARAJA</p>
+            <h1 id="home-title">Una carta.<br><span>Un reto.</span></h1>
+            <p class="intro">Deja que la baraja decida. Tú solo concéntrate en la siguiente repetición.</p>
+          </div>
+
+          <div class="deck-preview" aria-hidden="true">
+            <div class="preview-card preview-card-back"></div>
+            <div class="preview-card preview-card-mid"></div>
+            <div class="preview-card preview-card-front">
+              <span class="preview-rank">7</span>
+              <span class="preview-suit">♥</span>
+              <span class="preview-caption">A JUGAR</span>
+            </div>
+            <span class="spark spark-one">✳</span>
+            <span class="spark spark-two">+</span>
+          </div>
+
+          <div class="howto">
+            <div class="section-heading">
+              <h2>Las reglas son simples</h2>
+              <span>52 CARTAS</span>
+            </div>
+            <div class="suit-grid">
+              <div class="suit-item">
+                <span class="suit-icon red">♥</span>
+                <span><strong>Corazones</strong><small>Flexiones</small></span>
+              </div>
+              <div class="suit-item">
+                <span class="suit-icon">♠</span>
+                <span><strong>Espadas</strong><small>Sentadillas</small></span>
+              </div>
+              <div class="suit-item">
+                <span class="suit-icon">♣</span>
+                <span><strong>Tréboles</strong><small>Fondos</small></span>
+              </div>
+              <div class="suit-item">
+                <span class="suit-icon red">♦</span>
+                <span><strong>Diamantes</strong><small>Abdominales</small></span>
+              </div>
+            </div>
+            <p class="rule-note"><span class="rule-number">2–10</span> el número de la carta = repeticiones <span class="rule-separator">·</span> J, Q y K = 10 <span class="rule-separator">·</span> A = 11</p>
+          </div>
+
+          <button class="button button-primary start-button" id="start-button">
+            <span>Barajar y empezar</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="history-link" id="open-history-button">
+            <span>◷ &nbsp; Ver historial</span><span id="history-total">0 sesiones</span>
+          </button>
+          <p class="safety-note">Sin prisa. Descansa cuando lo necesites.</p>
+        </section>
+
+        <section class="screen workout-screen" id="workout-screen" aria-labelledby="workout-title" hidden>
+          <div class="workout-heading">
+            <button class="back-button" id="back-button" aria-label="Volver al inicio">←</button>
+            <div>
+              <p class="eyebrow"><span>EN MARCHA</span></p>
+              <h1 id="workout-title">Tu siguiente reto</h1>
+            </div>
+            <button class="restart-icon" id="restart-button" aria-label="Barajar de nuevo" title="Barajar de nuevo">⟳</button>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-label">
+              <span>PROGRESO</span>
+              <strong><span id="completed-count">0</span><span class="progress-slash"> / </span>52</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progreso del entrenamiento" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0">
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+            <div class="progress-foot">
+              <span id="remaining-count">52 cartas por descubrir</span>
+              <span class="awake-status" id="awake-status"><span class="awake-dot"></span><span id="awake-label">Pantalla activa</span></span>
+            </div>
+          </div>
+
+          <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+            <span class="music-icon" aria-hidden="true">♫</span>
+            <span class="music-copy"><strong>Ritmo de entrenamiento</strong><small>Beat instrumental original</small></span>
+            <span class="music-state" id="music-state">APAGADO</span>
+          </button>
+          <p class="music-message" id="music-message" aria-live="polite"></p>
+
+          <div class="card-area">
+            <p class="card-instruction" id="card-instruction">Toca la carta para descubrir tu ejercicio</p>
+            <button class="playing-card" id="playing-card" aria-label="Carta boca abajo. Toca para revelar">
+              <span class="card-inner" id="card-inner">
+                <span class="card-face card-back">
+                  <span class="card-back-pattern"></span>
+                  <span class="card-back-logo">BF</span>
+                  <span class="card-back-label">BARAJA FIT</span>
+                </span>
+                <span class="card-face card-front" aria-hidden="true">
+                  <span class="card-corner card-corner-top"><strong id="card-rank-top">7</strong><span id="card-suit-top">♥</span></span>
+                  <span class="card-center-suit" id="card-suit-center">♥</span>
+                  <span class="card-card-label">BARAJA FIT</span>
+                  <span class="card-corner card-corner-bottom"><strong id="card-rank-bottom">7</strong><span id="card-suit-bottom">♥</span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="challenge-result" id="challenge-result" aria-live="polite">
+            <span class="result-label" id="result-label">TU CARTA</span>
+            <h2 id="exercise-name">¿Qué te tocará?</h2>
+            <p id="repetition-count">El número de la carta marca tus repeticiones.</p>
+          </div>
+
+          <button class="button button-primary action-button" id="action-button">
+            <span id="action-label">Revelar carta</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="safety-note">Escucha a tu cuerpo y adapta cada movimiento.</p>
+        </section>
+
+        <section class="screen complete-screen" id="complete-screen" aria-labelledby="complete-title" hidden>
+          <div class="complete-icon" aria-hidden="true">✦</div>
+          <p class="eyebrow"><span>RETO COMPLETADO</span></p>
+          <h1 id="complete-title">52 cartas.<br><span>Hecho por hoy.</span></h1>
+          <p class="intro">Terminaste toda la baraja. Buen trabajo: hidrátate y date un momento para recuperar.</p>
+          <div class="complete-stat"><strong>52</strong><span>cartas completadas</span></div>
+          <button class="button button-primary start-button" id="again-button">
+            <span>Barajar una nueva ronda</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="text-button" id="complete-history-button">Ver historial de entrenamientos</button>
+          <button class="text-button" id="home-button">Volver al inicio</button>
+        </section>
+
+        <section class="screen history-screen" id="history-screen" aria-labelledby="history-title" hidden>
+          <div class="history-heading">
+            <button class="back-button" id="history-back-button" aria-label="Volver al inicio">←</button>
+            <div>
+              <p class="eyebrow"><span>REGISTRO LOCAL</span></p>
+              <h1 id="history-title">Tu historial</h1>
+            </div>
+          </div>
+          <p class="history-intro">Tus rondas quedan guardadas en este dispositivo.</p>
+          <p class="history-message" id="history-message" aria-live="polite"></p>
+          <ol class="history-list" id="history-list"></ol>
+        </section>
+      </main>
+      <footer class="app-footer">HECHO PARA MOVERTE <span>·</span> UNA CARTA A LA VEZ</footer>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

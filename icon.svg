@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="30" fill="#d7fc54"/>
+  <path d="M37 24h52a12 12 0 0 1 12 12v56a12 12 0 0 1-12 12H37a12 12 0 0 1-12-12V36a12 12 0 0 1 12-12Z" fill="#171a11"/>
+  <text x="64" y="76" fill="#d7fc54" font-family="Arial,sans-serif" font-size="35" font-weight="700" letter-spacing="-5" text-anchor="middle">BF</text>
+  <circle cx="87" cy="84" r="13" fill="#d7fc54"/>
+  <path d="M87 73c-6 7-10 10-10 15a10 10 0 0 0 20 0c0-5-4-8-10-15Z" fill="#171a11"/>
+</svg>
